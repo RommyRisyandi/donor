@@ -16,9 +16,9 @@
                                     <?php
                                     // Notifikasi
                                     if($this->session->flashdata('sukses')) {
-                                        echo '<p class="alert alert-success">';
+                                        echo '<div class="alert alert-success">';
                                         echo $this->session->flashdata('sukses');
-                                        
+                                        echo '</div>';
                                     }
                                     ?>
                                 </div>
@@ -52,7 +52,7 @@
                                             <td><a href="<?php echo site_url('admin/edit_s/').$r->id_stok?>">
                                                 <button type="button" class="btn btn-warning waves-effect">
                                                 <i class="material-icons">settings</i></button></a> |
-                                                <a href="<?php echo site_url('admin/hapus5/').$r->id_stok?>"
+                                                <a href="<?php echo site_url('admin/hapus_s/').$r->id_stok?>"
                                                 onClick="return confirm('apakah anda yakin ingin menghapus Data ini?')">
                                                 <button type="button" class="btn btn-danger waves-effect">
                                                 <i class="material-icons">delete</i></button></a>

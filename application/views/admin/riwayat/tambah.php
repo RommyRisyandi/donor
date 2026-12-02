@@ -6,9 +6,22 @@
                 <div class="header">
                     <h2>TAMBAH RIWAYAT DONOR</h2>
                 </div>
-                <?php echo form_open('admin/atambah_r', 'class="form-horizontal"'); ?>
+                <?php echo form_open('admin/tambah_r'); ?>
                 <div class="body">
                     <!-- row start -->
+                     <div class="row clearfix">
+                        <div class="col-sm-12">
+                            <?php
+                            // Notifikasi
+                            if($this->session->flashdata('gagal')) {
+                                echo '<div class="alert alert-danger">';
+                                echo $this->session->flashdata('gagal');
+                                echo '</div>';
+                                
+                            }
+                            ?>
+                        </div>
+                    </div>
                     
                     <div class="row clearfix">
                         <div class="col-md-12">

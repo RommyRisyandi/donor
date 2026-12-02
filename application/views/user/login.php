@@ -45,14 +45,15 @@
                                     <?php 
                                     // Notifikasi
                                     if($this->session->flashdata('sukses')) {
-                                        echo '<p class="alert alert-success">';
+                                        echo '<div class="alert alert-success">';
                                         echo $this->session->flashdata('sukses');
-                                    
+                                        echo '</div>';
                                     }
                                     ?>  
                                     <?php if(isset($pesan)){
-                                        echo '<p class="alert alert-danger">';
-                                        echo $pesan;  
+                                        echo '<div class="alert alert-danger">';
+                                        echo $pesan;
+                                        echo '</div>';  
                                         } ?>
                                 </div>
                             </div>

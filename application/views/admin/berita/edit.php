@@ -4,31 +4,22 @@
         <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
             <div class="card">
                 <div class="header">
-                    <h2>TAMBAH INFORMASI & EDUKASI</h2>
+                    <h2>UBAH INFORMASI & EDUKASI</h2>
                 </div>
-                <?php echo form_open_multipart('admin/aedit_b', 'class="form-horizontal"'); ?>
+                <?php echo form_open_multipart('admin/edit_b/' .$r->id_berita); ?>
                 <div class="body">
                 <div class="row clearfix">
                     <div class="col-sm-12">
                         <?php 
                         // Notifikasi
                         if($this->session->flashdata('gagal')) {
-                            echo '<p class="alert alert-danger">';
+                            echo '<div class="alert alert-danger">';
                             echo $this->session->flashdata('gagal');
+                            echo '</div>';
                         }
                         ?>  
                     </div>
                 </div>
-                    <div class="col-md-12">
-                        <div class="input-group">
-                            <span class="input-group-addon">
-                                <i class="material-icons">add</i>
-                            </span>
-                            <div class="form-line">
-                                <input type="text" class="form-control" name="id_beritaa" value="<?php echo $r->id_berita; ?>" placeholder="ID Berita..." readonly>
-                            </div>
-                        </div>
-                    </div>
                     <div class="col-md-12">
                         <div class="input-group">
                             <span class="input-group-addon">
@@ -60,13 +51,14 @@
                             <?php echo $r->isi; ?>
                             </textarea>
                     <br>
+                    <h2 class="card-inside-title">Kosongkan jika tidak ingin mengubah foto</h2>
                     <div class="col-md-12">
                         <div class="input-group">
                             <span class="input-group-addon">
                                 <i class="material-icons">images</i>
                             </span>
                             <div class="form-line">
-                                <input type="file" class="form-control" name="userfile" placeholder="Masukan File Foto/Gambar..." required autofocus>
+                                <input type="file" class="form-control" name="userfile" placeholder="Masukan File Foto/Gambar...">
                             </div>
                         </div>
                     </div>

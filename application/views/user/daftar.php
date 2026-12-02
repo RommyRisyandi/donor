@@ -37,9 +37,17 @@
         </div>
         <div class="card">
             <div class="body">
-                <?php echo form_open('user/adaftar'); ?>
+                <?php echo form_open('user/daftar'); ?>
                 <form id="sign_up" method="POST">
                     <div class="msg">Silahkan daftar akun anda!</div>
+                    <?php 
+                    // Notifikasi
+                    if($this->session->flashdata('gagal')) {
+                        echo '<div class="alert alert-danger">';
+                        echo $this->session->flashdata('gagal');
+                        echo '</div>';
+                    }
+                    ?>  
                     <div class="input-group">
                         <span class="input-group-addon">
                             <i class="material-icons">person</i>

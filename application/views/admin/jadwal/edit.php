@@ -6,19 +6,20 @@
                 <div class="header">
                     <h2>UBAH JADWAL GERAI DONOR</h2>
                 </div>
-                <?php echo form_open('admin/aedit', 'class="form-horizontal"'); ?>
+                <?php echo form_open('admin/edit/'.$r->id_jadwal); ?>
                 <div class="body">
-                    <div class="col-md-12">
-                            <div class="input-group">
-                                <span class="input-group-addon">
-                                    <i class="material-icons">credit_card</i>
-                                </span>
-                                <div class="form-line">
-                                    <input type="text" class="form-control" name="id_jadwala" value="<?php echo $r->id_jadwal; ?>" placeholder="Masukan Lokasi Gerai Donor Darah..." readonly>
-                                </div>
-                            </div>
-                        </div>
-
+                <div class="row clearfix">
+                    <div class="col-sm-12">
+                        <?php 
+                        // Notifikasi
+                        if($this->session->flashdata('gagal')) {
+                            echo '<div class="alert alert-danger">';
+                            echo $this->session->flashdata('gagal');
+                            echo '</div>';
+                        }
+                        ?>  
+                    </div>
+                </div>
                     <!-- row start -->
                     <b>Hari, Tempat & Waktu</b>
                     <div class="row clearfix">

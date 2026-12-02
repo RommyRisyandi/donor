@@ -6,15 +6,16 @@
                 <div class="header">
                     <h2>TAMBAH INFORMASI & EDUKASI</h2>
                 </div>
-                <?php echo form_open_multipart('admin/atambah_b', 'class="form-horizontal"'); ?>
+                <?php echo form_open_multipart('admin/tambah_b'); ?>
                 <div class="body">
                 <div class="row clearfix">
                     <div class="col-sm-12">
                         <?php 
                         // Notifikasi
                         if($this->session->flashdata('gagal')) {
-                            echo '<p class="alert alert-danger">';
+                            echo '<div class="alert alert-danger">';
                             echo $this->session->flashdata('gagal');
+                            echo '</div>';
                         }
                         ?>  
                     </div>

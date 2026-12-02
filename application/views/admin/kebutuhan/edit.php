@@ -4,23 +4,26 @@
         <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
             <div class="card">
                 <div class="header">
-                    <h2>TAMBAH KEBUTUHAN</h2>
+                    <h2>EDIT KEBUTUHAN</h2>
                 </div>
-                <?php echo form_open('admin/aedit_k', 'class="form-horizontal"'); ?>
+                <?php echo form_open('admin/edit_k/' .$r->id_kebutuhan); ?>
                 <div class="body">
                     <!-- row start -->
+                     <div class="row clearfix">
+                        <div class="col-sm-12">
+                            <?php
+                            // Notifikasi
+                            if($this->session->flashdata('gagal')) {
+                                echo '<div class="alert alert-danger">';
+                                echo $this->session->flashdata('gagal');
+                                echo '</div>';
+                                
+                            }
+                            ?>
+                        </div>
+                    </div>
                     
                     <div class="row clearfix">
-                        <div class="col-md-12">
-                            <div class="input-group">
-                                <span class="input-group-addon">
-                                    <i class="material-icons">credit_card</i>
-                                </span>
-                                <div class="form-line">
-                                    <input type="text" class="form-control" name="id_kebutuhana" value="<?php echo $r->id_kebutuhan; ?>" placeholder="Masukan Nomor RM..." readonly>
-                                </div>
-                            </div>
-                        </div>
                         <div class="col-md-12">
                             <div class="input-group">
                                 <span class="input-group-addon">
@@ -62,10 +65,10 @@
                         <div class="col-sm-12">
                             <select name="golongan_darah" class="form-control show-tick">
                                 <option value="disabled selected">Pilih Golongan Darah</option>
-                                <option value="A">A</option>
-                                <option value="B">B</option>
-                                <option value="AB">AB</option>
-                                <option value="O">O</option>
+                                <option value="A" <?php if($r->golongan_darah == 'A') echo 'selected'; ?>>A</option>
+                                <option value="B" <?php if($r->golongan_darah == 'B') echo 'selected'; ?>>B</option>
+                                <option value="AB" <?php if($r->golongan_darah == 'AB') echo 'selected'; ?>>AB</option>
+                                <option value="O" <?php if($r->golongan_darah == 'O') echo 'selected'; ?>>O</option>
                             </select>
                         </div>
                             
